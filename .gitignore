@@ -1,0 +1,10 @@
+# Jurnale PDF reale și rapoarte exportate (pot conține date confidențiale)
+*.pdf
+*.xlsx
+*.xls
+*.csv
+
+# Fișiere temporare / de sistem
+Thumbs.db
+desktop.ini
+.DS_Store
