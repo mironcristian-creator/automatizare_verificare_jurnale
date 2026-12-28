@@ -72,10 +72,55 @@ tr.evid td{animation:evid 2.6s ease-out}
   .pdf-viewer{width:100vw;border-left:0}
   .pdf-btn-larg{display:none}
 }
+.cui-btn{background:transparent;border:0;padding:0;color:var(--acc);font:inherit;font-variant-numeric:tabular-nums;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;cursor:pointer;border-radius:3px}
+.cui-btn:hover{opacity:.8}
+.anaf-dialog{width:min(740px,calc(100vw - 24px));max-height:calc(100vh - 32px);padding:0;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);box-shadow:0 18px 50px rgba(0,0,0,.28)}
+.anaf-dialog[open]{display:flex;flex-direction:column}
+.anaf-dialog::backdrop{background:rgba(16,26,24,.48)}
+.anaf-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.anaf-head-info{min-width:0;flex:1}
+.anaf-title{margin:0;font-size:18px;line-height:1.3;overflow-wrap:anywhere}
+.anaf-sub{margin:3px 0 0;font-size:13px;color:var(--mut);overflow-wrap:anywhere}
+.anaf-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 16px;background:var(--bg);border-bottom:1px solid var(--line);font-size:13px}
+.anaf-toolbar label{display:inline;margin:0;padding:0;border:0;background:transparent;cursor:pointer;color:var(--mut);font-weight:600}
+.anaf-date-inp{display:inline-block;margin:0;padding:4px 8px;font:13px/1.2 "Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:5px}
+.anaf-ctx{padding:8px 16px;background:var(--hl);border-bottom:1px solid var(--line);font-size:13px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.anaf-body{padding:14px 16px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:14px}
+.anaf-badges{display:flex;flex-wrap:wrap;gap:6px}
+.anaf-badge{display:inline-flex;align-items:center;padding:4px 9px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.anaf-badge.ok{background:rgba(11,107,88,.12);border-color:rgba(11,107,88,.45);color:var(--acc)}
+.anaf-badge.err{background:rgba(179,38,30,.12);border-color:rgba(179,38,30,.45);color:var(--err)}
+.anaf-badge.warn{background:rgba(242,189,85,.24);border-color:rgba(180,115,0,.5);color:var(--warn)}
+.anaf-badge.mut{color:var(--mut)}
+.anaf-hint{padding:9px 12px;border-radius:7px;font-size:13px;border:1px solid var(--line);background:var(--bg)}
+.anaf-hint.ok{border-color:rgba(11,107,88,.45);background:rgba(11,107,88,.1)}
+.anaf-hint.err{border-color:rgba(179,38,30,.45);background:rgba(179,38,30,.1)}
+.anaf-hint.warn{border-color:rgba(180,115,0,.5);background:rgba(242,189,85,.2)}
+.anaf-sec{border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.anaf-sec h3{margin:0;padding:7px 12px;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;background:var(--bg);border-bottom:1px solid var(--line);color:var(--mut)}
+.anaf-grid{display:grid;grid-template-columns:minmax(145px,210px) 1fr;gap:6px 12px;padding:10px 12px;font-size:13.5px}
+.anaf-grid dt{color:var(--mut);font-weight:600}
+.anaf-grid dd{margin:0;overflow-wrap:anywhere}
+.anaf-perioade{width:100%;font-size:13px;border-collapse:collapse}
+.anaf-perioade th,.anaf-perioade td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:normal}
+.anaf-perioade tr:last-child td{border-bottom:0}
+.anaf-msg{padding:14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-size:14px}
+.anaf-msg.err{border-color:rgba(179,38,30,.45);background:rgba(179,38,30,.08)}
+.anaf-msg p{color:var(--ink);margin:0 0 8px}
+.anaf-msg p:last-child{margin-bottom:0}
+.anaf-cmd{margin:8px 0 0;padding:9px 10px;border-radius:6px;background:var(--card);border:1px solid var(--line);font:12px/1.45 Consolas,"Cascadia Mono",monospace;overflow:auto;white-space:pre-wrap;word-break:break-all;max-height:140px}
+.anaf-json{margin:8px 0 0;padding:10px;border-radius:6px;background:var(--bg);border:1px solid var(--line);font:12px/1.45 Consolas,"Cascadia Mono",monospace;overflow:auto;max-height:240px}
+.anaf-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:10px 16px;border-top:1px solid var(--line);background:var(--card)}
+.anaf-foot-grp{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.anaf-cache-tag{font-size:12px;color:var(--mut)}
+@media (max-width:600px){
+  .anaf-grid{grid-template-columns:1fr;gap:2px 0}
+  .anaf-grid dd{margin-bottom:6px}
+}
 </style></head><body><main>
 <h1>Verificare jurnale SAGA</h1>
 <p>Cod fiscal cu RO și TVA zero: avertisment. TVA fără cod fiscal cu RO: eroare.</p>
-<p>Fișierele sunt citite în browserul tău și nu sunt trimise nicăieri de această pagină.</p>
+<p>PDF-urile sunt citite în browserul tău; interogarea ANAF se trimite doar când apeși pe un cod fiscal sau pe butonul <strong>ANAF</strong>.</p>
 <label id="zona">Trage aici unul sau mai multe PDF-uri, sau alege-le
 <input id="fisiere" type="file" accept="application/pdf" multiple></label>
 <div class="actiuni" id="actiuni" hidden>
@@ -114,6 +159,33 @@ tr.evid td{animation:evid 2.6s ease-out}
     <p id="pdf-eroare" class="pdf-eroare" hidden></p>
   </div>
 </aside>
+<dialog id="anaf-dialog" class="anaf-dialog" aria-labelledby="anaf-title">
+  <div class="anaf-head">
+    <div class="anaf-head-info">
+      <h2 id="anaf-title" class="anaf-title">Detalii ANAF</h2>
+      <p id="anaf-sub" class="anaf-sub"></p>
+    </div>
+    <button id="anaf-inchide" class="pdf-btn pdf-btn-inchide" type="button" aria-label="Închide fereastra ANAF" title="Închide (Esc)">Închide ×</button>
+  </div>
+  <div id="anaf-ctx" class="anaf-ctx" hidden></div>
+  <div class="anaf-toolbar">
+    <label for="anaf-data">Data interogării:</label>
+    <input id="anaf-data" class="anaf-date-inp" type="date">
+    <button id="anaf-data-fact" class="pdf-btn" type="button">Data facturii</button>
+    <button id="anaf-data-azi" class="pdf-btn" type="button">Azi</button>
+    <button id="anaf-reincarca" class="pdf-btn" type="button">Reîncarcă</button>
+    <span class="pdf-spacer"></span>
+    <span id="anaf-cache-tag" class="anaf-cache-tag"></span>
+  </div>
+  <div id="anaf-body" class="anaf-body"></div>
+  <div class="anaf-foot">
+    <div class="anaf-foot-grp">
+      <button id="anaf-copy-curl" class="pdf-btn" type="button">Copiază comanda curl</button>
+      <button id="anaf-copy-json" class="pdf-btn" type="button" hidden>Copiază JSON</button>
+    </div>
+    <button id="anaf-inchide-jos" class="btn-sec" type="button">Închide</button>
+  </div>
+</dialog>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
@@ -186,12 +258,26 @@ function verifica(randuri){
 
 /* 3. Afișare */
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function extrageCuiRo(cf){
+  if(!cf)return null;
+  const m=String(cf).trim().match(/^(?:RO)?\s*(\d{2,10})$/i);
+  return m?Number(m[1]):null;
+}
 function tabel(rs,cu,opt={}){
   const {fileIdx=0}=opt;
   const linkPag=r=>`<a href="#" data-pdf-file="${fileIdx}" data-pdf-idx="${r.idx}"${cu?` data-pdf-tip="${r.tip[0]}"`:''} title="Vezi pagina ${r.pag} și evidențiază rândul în PDF">${r.pag}</a>`;
-  const linkRand=r=>`<span class="orig-links"><a href="#r-${fileIdx}-${r.idx}" data-tinta="r-${fileIdx}-${r.idx}" title="Sari la înregistrarea originală din tabelul complet">Rând #${r.idx+1}</a><span class="sep">·</span><a href="#" data-pdf-file="${fileIdx}" data-pdf-idx="${r.idx}" data-pdf-tip="${r.tip[0]}" title="Deschide și evidențiază rândul în PDF viewer">PDF</a></span>`;
+  const cellCf=r=>{
+    if(!cu)return esc(r.cf||'(lipsă)');
+    const cui=extrageCuiRo(r.cf);
+    if(cui===null)return esc(r.cf||'(lipsă)');
+    return `<button class="cui-btn" type="button" data-anaf-file="${fileIdx}" data-anaf-idx="${r.idx}" title="Vezi detalii ANAF pentru CUI ${cui}">${esc(r.cf)}</button>`;
+  };
+  const linkRand=r=>{
+    const anafLink=extrageCuiRo(r.cf)!==null?`<span class="sep">·</span><a href="#" data-anaf-file="${fileIdx}" data-anaf-idx="${r.idx}" title="Deschide detalii ANAF într-un popup">ANAF</a>`:'';
+    return `<span class="orig-links"><a href="#r-${fileIdx}-${r.idx}" data-tinta="r-${fileIdx}-${r.idx}" title="Sari la înregistrarea originală din tabelul complet">Rând #${r.idx+1}</a><span class="sep">·</span><a href="#" data-pdf-file="${fileIdx}" data-pdf-idx="${r.idx}" data-pdf-tip="${r.tip[0]}" title="Deschide și evidențiază rândul în PDF viewer">PDF</a>${anafLink}</span>`;
+  };
   return `<div class="wrap"><table><tr>${cu?'<th>Tip</th><th>Motiv</th>':''}<th>Pag.</th><th>Nr.</th><th>Data</th><th>Document</th><th>Denumire</th><th>Cod fiscal</th><th class="n">Valoare TVA</th>${cu?'<th>Original</th>':''}</tr>${rs.map(r=>
-  `<tr${cu?'':` id="r-${fileIdx}-${r.idx}"`}>${cu?`<td class="${r.tip[0]}">${r.tip}</td><td>${r.motiv}</td>`:''}<td>${linkPag(r)}</td><td>${esc(r.nr)}</td><td>${esc(r.data)}</td><td>${esc(r.doc)}</td><td>${esc(r.nume)}</td><td>${esc(r.cf||'(lipsă)')}</td><td class="n">${bani(r.tva)}</td>${cu?`<td>${linkRand(r)}</td>`:''}</tr>`).join('')}</table></div>`;
+  `<tr${cu?'':` id="r-${fileIdx}-${r.idx}"`}>${cu?`<td class="${r.tip[0]}">${r.tip}</td><td>${r.motiv}</td>`:''}<td>${linkPag(r)}</td><td>${esc(r.nr)}</td><td>${esc(r.data)}</td><td>${esc(r.doc)}</td><td>${esc(r.nume)}</td><td>${cellCf(r)}</td><td class="n">${bani(r.tva)}</td>${cu?`<td>${linkRand(r)}</td>`:''}</tr>`).join('')}</table></div>`;
 }
 
 let ultimele=[];
@@ -484,6 +570,16 @@ document.addEventListener('keydown',e=>{
 });
 
 document.getElementById('rezultate').addEventListener('click',e=>{
+  const aEl=e.target.closest('[data-anaf-file]');
+  if(aEl){
+    e.preventDefault();
+    const fileIdx=Number(aEl.dataset.anafFile);
+    const idx=Number(aEl.dataset.anafIdx);
+    const u=ultimele[fileIdx];
+    const p=u&&u.probleme.find(x=>x.idx===idx);
+    if(p)deschideAnaf(p);
+    return;
+  }
   const pEl=e.target.closest('[data-pdf-file]');
   if(pEl){
     e.preventDefault();
@@ -517,6 +613,300 @@ document.getElementById('rezultate').addEventListener('click',e=>{
   tr.classList.add('evid');
   tr.scrollIntoView({behavior:'smooth',block:'center'});
 });
+
+/* 6. Popup detalii ANAF (API PlatitorTvaRest v9 via proxy local /api/anaf) */
+const anaf={
+  dlg:document.getElementById('anaf-dialog'),
+  title:document.getElementById('anaf-title'),
+  sub:document.getElementById('anaf-sub'),
+  ctx:document.getElementById('anaf-ctx'),
+  dataInp:document.getElementById('anaf-data'),
+  btnFact:document.getElementById('anaf-data-fact'),
+  btnAzi:document.getElementById('anaf-data-azi'),
+  btnReload:document.getElementById('anaf-reincarca'),
+  cacheTag:document.getElementById('anaf-cache-tag'),
+  body:document.getElementById('anaf-body'),
+  btnCopyCurl:document.getElementById('anaf-copy-curl'),
+  btnCopyJson:document.getElementById('anaf-copy-json'),
+  btnClose:document.getElementById('anaf-inchide'),
+  btnCloseJos:document.getElementById('anaf-inchide-jos'),
+  cache:new Map(),
+  rand:null,
+  cui:null,
+  dataFact:'',
+  lastJson:null,
+  reqSeq:0
+};
+
+function aziIso(){
+  const d=new Date();
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+function parseDataIso(s){
+  const m=String(s||'').trim().match(/^(\d{2})[./-](\d{2})[./-](\d{2,4})$/);
+  if(!m)return '';
+  const yy=m[3].length===2?`20${m[3]}`:m[3];
+  return `${yy}-${m[2]}-${m[1]}`;
+}
+function curlComanda(cui,data){
+  return `curl -X POST "https://webservicesp.anaf.ro/api/PlatitorTvaRest/v9/tva" -H "Content-Type: application/json" -d "[{\\"cui\\": ${cui}, \\"data\\": \\"${data}\\"}]"`;
+}
+function fmtAdresa(obj,p){
+  if(!obj)return '';
+  const parti=[];
+  const str=[obj[`${p}denumire_Strada`],obj[`${p}numar_Strada`]?'Nr. '+obj[`${p}numar_Strada`]:''].filter(Boolean).join(' ');
+  if(str)parti.push(str);
+  if(obj[`${p}detalii_Adresa`])parti.push(obj[`${p}detalii_Adresa`]);
+  const loc=[obj[`${p}denumire_Localitate`],obj[`${p}denumire_Judet`]].filter(Boolean).join(', ');
+  if(loc)parti.push(loc);
+  if(obj[`${p}cod_Postal`])parti.push(`CP ${obj[`${p}cod_Postal`]}`);
+  if(obj[`${p}tara`])parti.push(obj[`${p}tara`]);
+  return parti.join(', ');
+}
+function fmtGrid(items){
+  const valid=items.filter(([,v])=>v!==undefined&&v!==null&&String(v).trim()!=='');
+  if(!valid.length)return '<p style="padding:10px 12px;margin:0;font-size:13px">Nu există date completate.</p>';
+  return `<dl class="anaf-grid">${valid.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`;
+}
+function daNu(v){return v?'DA':'NU'}
+async function copiazaText(txt,btn,eticheta){
+  try{
+    await navigator.clipboard.writeText(txt);
+    const prev=btn.textContent;
+    btn.textContent=eticheta||'Copiat!';
+    setTimeout(()=>{btn.textContent=prev},1500);
+  }catch(_){
+    const ta=document.createElement('textarea');
+    ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';
+    document.body.append(ta);ta.select();
+    try{document.execCommand('copy')}catch(__){}
+    ta.remove();
+  }
+}
+
+function comparaCuPdf(rec,r){
+  if(!rec||!r)return '';
+  const scp=Boolean(rec.inregistrare_scop_Tva&&rec.inregistrare_scop_Tva.scpTVA);
+  const inactiv=Boolean(rec.stare_inactiv&&rec.stare_inactiv.statusInactivi);
+  const ro=/^RO\d/i.test(r.cf||'');
+  const note=[];
+  if(inactiv){
+    note.push(`<div class="anaf-hint err"><strong>Atenție: contribuabil INACTIV</strong> la data interogată (din ${esc(rec.stare_inactiv.dataInactivare||'—')}).</div>`);
+  }
+  if(ro&&r.tva===0){
+    note.push(scp
+      ?`<div class="anaf-hint ok">În PDF apare cod cu <strong>RO</strong> și TVA <strong>0</strong>, iar la ANAF firma <strong>ESTE plătitoare de TVA</strong> la data ${esc(rec.date_generale?.data||'')}. Verifică dacă operațiunea este scutită, taxare inversă sau dacă TVA-ul a fost omis.</div>`
+      :`<div class="anaf-hint warn">În PDF apare cod cu <strong>RO</strong> și TVA <strong>0</strong>, iar la ANAF firma <strong>NU este plătitoare de TVA</strong> la data ${esc(rec.date_generale?.data||'')}. Probabil prefixul RO din SAGA trebuie eliminat.</div>`);
+  }else if(!ro&&r.tva!==0){
+    note.push(scp
+      ?`<div class="anaf-hint warn">În PDF lipsește prefixul <strong>RO</strong> deși TVA ≠ 0, iar la ANAF firma <strong>ESTE plătitoare de TVA</strong> la data ${esc(rec.date_generale?.data||'')}. Probabil lipsește prefixul RO în SAGA.</div>`
+      :`<div class="anaf-hint err">În PDF există TVA <strong>${bani(r.tva)}</strong> fără prefix <strong>RO</strong>, iar la ANAF firma <strong>NU figurează ca plătitoare de TVA</strong> la data ${esc(rec.date_generale?.data||'')}. Verifică factura!</div>`);
+  }
+  return note.join('');
+}
+
+function randeazaAnafFound(rec,rawJson){
+  const g=rec.date_generale||{};
+  const tva=rec.inregistrare_scop_Tva||{};
+  const rtvai=rec.inregistrare_RTVAI||{};
+  const inact=rec.stare_inactiv||{};
+  const split=rec.inregistrare_SplitTVA||{};
+  const perioade=Array.isArray(tva.perioade_TVA)?tva.perioade_TVA:[];
+
+  anaf.title.textContent=g.denumire||anaf.rand?.nume||`CUI ${anaf.cui}`;
+  anaf.sub.textContent=`CUI ${g.cui??anaf.cui}${g.nrRegCom?` · ${g.nrRegCom}`:''}${g.data?` · situație la ${g.data}`:''}`;
+  anaf.btnCopyJson.hidden=false;
+  anaf.lastJson=rawJson;
+
+  const badges=[
+    `<span class="anaf-badge ${tva.scpTVA?'ok':'warn'}">Plătitor TVA: ${daNu(tva.scpTVA)}</span>`,
+    `<span class="anaf-badge ${inact.statusInactivi?'err':'ok'}">${inact.statusInactivi?'INACTIV':'Activ fiscal'}</span>`,
+    `<span class="anaf-badge ${rtvai.statusTvaIncasare?'warn':'mut'}">TVA la încasare: ${daNu(rtvai.statusTvaIncasare)}</span>`,
+    `<span class="anaf-badge ${g.statusRO_e_Factura?'ok':'mut'}">e-Factura: ${g.statusRO_e_Factura?'Înscris':'Neînscris'}</span>`,
+    `<span class="anaf-badge ${split.statusSplitTVA?'warn':'mut'}">Split TVA: ${daNu(split.statusSplitTVA)}</span>`
+  ].join('');
+
+  const tabelPerioade=perioade.length
+    ?`<table class="anaf-perioade"><tr><th>Început</th><th>Sfârșit</th><th>Anulare imp.</th><th>Mesaj</th></tr>${perioade.map(p=>
+      `<tr><td>${esc(p.data_inceput_ScpTVA||'—')}</td><td>${esc(p.data_sfarsit_ScpTVA||'—')}</td><td>${esc(p.data_anul_imp_ScpTVA||'—')}</td><td>${esc(p.mesaj_ScpTVA||'—')}</td></tr>`).join('')}</table>`
+    :'<p style="padding:8px 12px;margin:0;font-size:13px">Fără perioade de înregistrare în scop de TVA raportate.</p>';
+
+  anaf.body.innerHTML=`
+    <div class="anaf-badges">${badges}</div>
+    ${comparaCuPdf(rec,anaf.rand)}
+    <section class="anaf-sec">
+      <h3>Date generale</h3>
+      ${fmtGrid([
+        ['Denumire',g.denumire],
+        ['CUI',g.cui],
+        ['Nr. Reg. Com.',g.nrRegCom],
+        ['Stare înregistrare',g.stare_inregistrare],
+        ['Data înregistrării',g.data_inregistrare],
+        ['Organ fiscal competent',g.organFiscalCompetent],
+        ['Cod CAEN',g.cod_CAEN],
+        ['Forma juridică',g.forma_juridica],
+        ['Forma de organizare',g.forma_organizare],
+        ['Forma de proprietate',g.forma_de_proprietate],
+        ['Act autorizare',g.act],
+        ['Telefon',g.telefon],
+        ['Fax',g.fax],
+        ['Cod poștal',g.codPostal],
+        ['IBAN',g.iban]
+      ])}
+    </section>
+    <section class="anaf-sec">
+      <h3>Înregistrare în scop de TVA</h3>
+      ${fmtGrid([
+        ['Plătitor TVA la data '+(g.data||''),daNu(tva.scpTVA)],
+        ['RO e-Factura',g.statusRO_e_Factura?`DA (din ${g.data_inreg_Reg_RO_e_Factura||'—'})`:'NU']
+      ])}
+      ${tabelPerioade}
+    </section>
+    <section class="anaf-sec">
+      <h3>TVA la încasare, Inactivitate & Split TVA</h3>
+      ${fmtGrid([
+        ['TVA la încasare (RTVAI)',daNu(rtvai.statusTvaIncasare)],
+        ['RTVAI început / sfârșit',(rtvai.dataInceputTvaInc||rtvai.dataSfarsitTvaInc)?`${rtvai.dataInceputTvaInc||'—'} / ${rtvai.dataSfarsitTvaInc||'—'}`:''],
+        ['RTVAI actualizare / publicare',(rtvai.dataActualizareTvaInc||rtvai.dataPublicareTvaInc)?`${rtvai.dataActualizareTvaInc||'—'} / ${rtvai.dataPublicareTvaInc||'—'}`:''],
+        ['RTVAI tip act',rtvai.tipActTvaInc],
+        ['Inactiv',daNu(inact.statusInactivi)],
+        ['Data inactivare',inact.dataInactivare],
+        ['Data reactivare',inact.dataReactivare],
+        ['Data publicare inactivare',inact.dataPublicare],
+        ['Data radiere',inact.dataRadiere],
+        ['Split TVA',daNu(split.statusSplitTVA)],
+        ['Split TVA început / anulare',(split.dataInceputSplitTVA||split.dataAnulareSplitTVA)?`${split.dataInceputSplitTVA||'—'} / ${split.dataAnulareSplitTVA||'—'}`:'']
+      ])}
+    </section>
+    <section class="anaf-sec">
+      <h3>Adrese</h3>
+      ${fmtGrid([
+        ['Adresa generală',g.adresa],
+        ['Sediu social',fmtAdresa(rec.adresa_sediu_social,'s')],
+        ['Domiciliu fiscal',fmtAdresa(rec.adresa_domiciliu_fiscal,'d')]
+      ])}
+    </section>
+    <details>
+      <summary>Răspuns JSON brut (ANAF)</summary>
+      <pre class="anaf-json">${esc(JSON.stringify(rawJson,null,2))}</pre>
+    </details>`;
+}
+
+function randeazaAnafEroare(mesaj,extraHtml=''){
+  anaf.btnCopyJson.hidden=true;
+  anaf.lastJson=null;
+  anaf.cacheTag.textContent='';
+  anaf.body.innerHTML=`<div class="anaf-msg err"><p><strong>${esc(mesaj)}</strong></p>${extraHtml}</div>`;
+}
+
+async function interogheazaAnaf(bypassCache=false){
+  if(anaf.cui===null)return;
+  const data=anaf.dataInp.value||anaf.dataFact||aziIso();
+  anaf.dataInp.value=data;
+  const key=`${anaf.cui}|${data}`;
+  const cmd=curlComanda(anaf.cui,data);
+  const seq=++anaf.reqSeq;
+
+  if(!bypassCache&&anaf.cache.has(key)){
+    const c=anaf.cache.get(key);
+    anaf.cacheTag.textContent='din cache (local)';
+    if(c.found&&c.found.length)randeazaAnafFound(c.found[0],c);
+    else{
+      anaf.title.textContent=`CUI ${anaf.cui} — negăsit la ANAF`;
+      anaf.sub.textContent=`Interogare la data ${data}`;
+      anaf.lastJson=c;anaf.btnCopyJson.hidden=false;
+      anaf.body.innerHTML=`<div class="anaf-msg"><p>ANAF nu a găsit contribuabilul cu CUI <strong>${esc(anaf.cui)}</strong> la data <strong>${esc(data)}</strong>.</p></div><details><summary>Răspuns JSON brut (ANAF)</summary><pre class="anaf-json">${esc(JSON.stringify(c,null,2))}</pre></details>`;
+    }
+    return;
+  }
+
+  if(location.protocol==='file:'){
+    randeazaAnafEroare(
+      'Pagina este deschisă direct din fișier (file://), iar API-ul ANAF blochează apelurile directe din browser (fără CORS).',
+      `<p>Pentru consultare ANAF cu un click, pornește <code>porneste.bat</code> (sau rulează <code>python server.py --open</code>) și folosește pagina deschisă la <code>http://127.0.0.1:8765/</code>.</p>
+       <p>Alternativ, poți rula direct comanda de mai jos:</p>
+       <pre class="anaf-cmd">${esc(cmd)}</pre>`
+    );
+    return;
+  }
+
+  anaf.cacheTag.textContent='';
+  anaf.btnCopyJson.hidden=true;
+  anaf.body.innerHTML='<div class="anaf-msg"><p>Se interoghează ANAF…</p></div>';
+
+  try{
+    const resp=await fetch('/api/anaf',{
+      method:'POST',
+      headers:{'Content-Type':'application/json',...(bypassCache?{'X-ANAF-Refresh':'1'}:{})},
+      body:JSON.stringify([{cui:anaf.cui,data}])
+    });
+    if(seq!==anaf.reqSeq)return;
+    const text=await resp.text();
+    let json=null;
+    try{json=JSON.parse(text)}catch(_){}
+
+    if(!resp.ok){
+      const msg=json?.error||`Eroare HTTP ${resp.status} de la serverul local / ANAF.`;
+      const det=json?.detail?`<pre class="anaf-json">${esc(JSON.stringify(json.detail,null,2))}</pre>`:'';
+      const hint=resp.status===404
+        ?`<p>Asigură-te că pagina este deschisă prin <code>porneste.bat</code> (<code>python server.py --open</code>), nu printr-un alt server static.</p><pre class="anaf-cmd">${esc(cmd)}</pre>`
+        :det;
+      randeazaAnafEroare(msg,hint);
+      return;
+    }
+
+    if(!json||typeof json!=='object'){
+      randeazaAnafEroare('Răspuns invalid primit de la proxy-ul ANAF.');
+      return;
+    }
+
+    anaf.cache.set(key,json);
+    const cacheHdr=resp.headers.get('X-ANAF-Cache');
+    anaf.cacheTag.textContent=cacheHdr==='HIT'?'din cache (proxy)':'actualizat acum';
+
+    if(Array.isArray(json.found)&&json.found.length){
+      randeazaAnafFound(json.found[0],json);
+    }else{
+      anaf.title.textContent=`CUI ${anaf.cui} — negăsit la ANAF`;
+      anaf.sub.textContent=`Interogare la data ${data}`;
+      anaf.lastJson=json;anaf.btnCopyJson.hidden=false;
+      anaf.body.innerHTML=`<div class="anaf-msg"><p>ANAF nu a găsit contribuabilul cu CUI <strong>${esc(anaf.cui)}</strong> la data <strong>${esc(data)}</strong>.</p></div><details><summary>Răspuns JSON brut (ANAF)</summary><pre class="anaf-json">${esc(JSON.stringify(json,null,2))}</pre></details>`;
+    }
+  }catch(err){
+    if(seq!==anaf.reqSeq)return;
+    randeazaAnafEroare(
+      `Nu am putut accesa proxy-ul local (/api/anaf): ${err.message||err}`,
+      `<p>Pornește serverul local cu <code>porneste.bat</code> sau <code>python server.py --open</code>.</p>
+       <pre class="anaf-cmd">${esc(cmd)}</pre>`
+    );
+  }
+}
+
+function deschideAnaf(p){
+  const cui=extrageCuiRo(p.cf);
+  if(cui===null)return;
+  anaf.rand=p;
+  anaf.cui=cui;
+  anaf.dataFact=parseDataIso(p.data)||aziIso();
+  anaf.dataInp.value=anaf.dataFact;
+  anaf.btnFact.hidden=!parseDataIso(p.data);
+  anaf.title.textContent=p.nume||`CUI ${cui}`;
+  anaf.sub.textContent=`CUI ${cui} · verificare ANAF`;
+  anaf.ctx.innerHTML=`<span class="${p.tip[0]}">${esc(p.tip)}</span><span>Cod PDF: <strong>${esc(p.cf)}</strong></span><span>Data PDF: <strong>${esc(p.data)}</strong></span><span>TVA PDF: <strong>${bani(p.tva)}</strong></span><span>${esc(p.motiv)}</span>`;
+  anaf.ctx.hidden=false;
+  if(!anaf.dlg.open)anaf.dlg.showModal();
+  interogheazaAnaf(false);
+}
+
+anaf.btnClose.onclick=()=>anaf.dlg.close();
+anaf.btnCloseJos.onclick=()=>anaf.dlg.close();
+anaf.dlg.addEventListener('click',e=>{if(e.target===anaf.dlg)anaf.dlg.close()});
+anaf.dataInp.onchange=()=>interogheazaAnaf(false);
+anaf.btnFact.onclick=()=>{if(anaf.dataFact){anaf.dataInp.value=anaf.dataFact;interogheazaAnaf(false)}};
+anaf.btnAzi.onclick=()=>{anaf.dataInp.value=aziIso();interogheazaAnaf(false)};
+anaf.btnReload.onclick=()=>interogheazaAnaf(true);
+anaf.btnCopyCurl.onclick=()=>copiazaText(curlComanda(anaf.cui,anaf.dataInp.value||anaf.dataFact||aziIso()),anaf.btnCopyCurl,'Copiat!');
+anaf.btnCopyJson.onclick=()=>{if(anaf.lastJson)copiazaText(JSON.stringify(anaf.lastJson,null,2),anaf.btnCopyJson,'Copiat!')};
 
 const inp=document.getElementById('fisiere'),zona=document.getElementById('zona');
 document.getElementById('exporta').onclick=exportaExcel;

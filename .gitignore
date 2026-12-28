@@ -8,3 +8,8 @@
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# Mediu virtual Python și cache
+.venv/
+__pycache__/
+*.pyc

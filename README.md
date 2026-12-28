@@ -17,19 +17,27 @@ Aplicație web statică (`verificare-jurnale.html`) pentru verificarea jurnalelo
   - Buton **Vezi PDF** pentru fiecare fișier încărcat și selector rapid între PDF-uri când sunt mai multe.
   - Clic pe numărul paginii (coloana **Pag.**), pe linkul **`PDF`** din coloana **Original** sau pe **`Vezi totalul`** deschide direct pagina corespunzătoare, face scroll la linie și o evidențiază vizual pe pagină (culoare distinctă pentru eroare, avertisment, rând normal și total).
   - Navigare între pagini (butoane `‹` / `›`, câmp număr pagină, tastele `←` / `→`), zoom (`−` / `+` / `Potrivește`), redimensionare panou (`Lărgește` / `Restrânge`) și închidere cu `Esc`.
+- **Popup cu detalii ANAF** (pentru rândurile cu probleme care au CUI românesc, 2–10 cifre, cu sau fără `RO`):
+  - Clic pe codul fiscal sau pe linkul **`ANAF`** din coloana **Original** deschide un popup cu datele de la API-ul public ANAF `PlatitorTvaRest/v9/tva` (date generale, status plătitor TVA + perioade TVA, TVA la încasare, inactivitate, Split TVA, RO e-Factura, sediu social și domiciliu fiscal), plus o comparație rapidă față de rândul din PDF.
+  - Implicit interoghează la **data facturii** din PDF, cu comutare rapidă pe **Azi**, selectare manuală de dată, **Reîncarcă** și copiere rapidă pentru comanda `curl` și răspunsul JSON.
+  - Necesită pornirea prin proxy-ul local (`porneste.bat` / `python server.py --open`), deoarece ANAF nu trimite antete CORS și respinge cererile preflight `OPTIONS` din browser.
 - Export raport Excel (`.xlsx`) folosind `SheetJS`, cu trei foi: `Rezumat`, `Probleme` și `Toate rândurile`.
 - Suport pentru tema luminoasă și cea întunecată.
 
 ## Utilizare
 
-1. Deschide `verificare-jurnale.html` într-un browser modern (este necesară conexiune la internet pentru bibliotecile `pdf.js` și `xlsx` încărcate de pe CDN).
+1. **Recomandat (cu detalii ANAF la un click):** dă dublu click pe `porneste.bat` (sau rulează `python server.py --open`). Se deschide automat `http://127.0.0.1:8765/`.
+   *Alternativ*, poți deschide `verificare-jurnale.html` direct în browser pentru verificarea PDF-urilor (fără interogare ANAF directă din browser; popup-ul oferă comanda `curl` de copiat).
 2. Trage sau selectează unul sau mai multe PDF-uri din SAGA.
-3. Verifică lista de erori și avertismente; apasă pe **`Rând #Y`** pentru a sări la înregistrarea din tabelul complet, sau pe numărul paginii / **`PDF`** / **Vezi PDF** pentru a verifica direct rândul evidențiat în PDF viewer-ul integrat.
+3. Verifică lista de erori și avertismente; apasă pe **`Rând #Y`** pentru a sări la înregistrarea din tabelul complet, pe numărul paginii / **`PDF`** / **Vezi PDF** pentru a verifica direct rândul evidențiat în PDF viewer-ul integrat, sau pe **codul fiscal** / **`ANAF`** pentru a vedea detaliile firmei de la ANAF într-un popup.
 4. Opțional, apasă **Exportă raportul în Excel (.xlsx)** pentru a descărca raportul.
 
 ## Fișiere în proiect
 
-- `verificare-jurnale.html` — aplicația principală (citire PDF, reguli de verificare, afișare și export Excel).
+- `verificare-jurnale.html` — aplicația principală (citire PDF, reguli de verificare, afișare, PDF viewer, popup ANAF și export Excel).
+- `server.py` — server Django minimal (un singur fișier) care servește `verificare-jurnale.html` și face proxy `/api/anaf` către `https://webservicesp.anaf.ro/api/PlatitorTvaRest/v9/tva` (cache `LocMemCache` 10 min, validare CUI/dată, restrâns la `127.0.0.1`). Folosește Django deoarece Node.js nu este instalat.
+- `requirements.txt` — dependența Python (`Django>=5.0`).
+- `porneste.bat` — lansator rapid pentru Windows (folosește `.venv` dacă există, instalează Django la nevoie și pornește `server.py --open`).
 - `salveaza.ps1` — script PowerShell rapid pentru salvarea și trimiterea modificărilor în Git.
 - `.gitignore` — ignoră PDF-urile, rapoartele Excel și fișierele temporare.
 - `README.md` — documentația proiectului.
