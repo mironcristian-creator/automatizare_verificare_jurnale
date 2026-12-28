@@ -5,9 +5,9 @@
 <title>Verificare jurnale SAGA</title>
 <meta name="claude:search" content="Pagină în care încarci jurnale TVA în PDF din SAGA și vezi avertismente și erori între codul fiscal cu RO și valoarea TVA. Are o listă de rezultate și un tabel cu rândurile citite.">
 <style>
-:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);--bg:#f3f6f5;--card:#fff;--ink:#18302b;--mut:#5b6f6a;--line:#cbd8d4;--acc:#0b6b58;--err:#b3261e;--warn:#8a5a00;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101a18;--card:#182523;--ink:#e4efec;--mut:#9db1ac;--line:#31443f;--acc:#62cbb2;--err:#ff8a80;--warn:#f2bd55;color-scheme:dark}}
-:root[data-theme=dark]{--bg:#101a18;--card:#182523;--ink:#e4efec;--mut:#9db1ac;--line:#31443f;--acc:#62cbb2;--err:#ff8a80;--warn:#f2bd55;color-scheme:dark}
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);--bg:#f3f6f5;--card:#fff;--ink:#18302b;--mut:#5b6f6a;--line:#cbd8d4;--acc:#0b6b58;--err:#b3261e;--warn:#8a5a00;--hl:#d6ebe6;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101a18;--card:#182523;--ink:#e4efec;--mut:#9db1ac;--line:#31443f;--acc:#62cbb2;--err:#ff8a80;--warn:#f2bd55;--hl:#23423b;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#101a18;--card:#182523;--ink:#e4efec;--mut:#9db1ac;--line:#31443f;--acc:#62cbb2;--err:#ff8a80;--warn:#f2bd55;--hl:#23423b;color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,sans-serif}
 main{max-width:1000px;margin:auto;padding:28px 16px}
@@ -25,7 +25,11 @@ pre{overflow:auto;max-height:260px;font-size:12px}
 .actiuni{margin-top:16px;text-align:right}
 button{background:var(--acc);color:var(--card);border:0;padding:10px 16px;font:600 14px/1.2 "Segoe UI",system-ui,sans-serif;border-radius:6px;cursor:pointer}
 button:hover{opacity:.9}
-button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+button:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+a{color:var(--acc);text-decoration-thickness:1px;text-underline-offset:2px}
+a:hover{opacity:.8}
+tr.evid td{animation:evid 2.6s ease-out}
+@keyframes evid{0%,35%{background:var(--hl)}100%{background:transparent}}
 </style></head><body><main>
 <h1>Verificare jurnale SAGA</h1>
 <p>Cod fiscal cu RO și TVA zero: avertisment. TVA fără cod fiscal cu RO: eroare.</p>
@@ -83,7 +87,7 @@ function extrage(ls){
       const inainte=l.tok.filter(t=>t.c<data.c),dupa=l.tok.filter(t=>t.c>data.c&&t.c<st);
       const zona=l.tok.filter(t=>t.c>=st&&t.c<dr).map(t=>t.s).join(' ');
       const m=zona.match(/RO\s*\d{2,10}|\b[A-Z]{2}(?=[0-9A-Z]*\d)[0-9A-Z]{5,12}\b|\b\d{2,13}\b/i);
-      randuri.push({nr:inainte.map(t=>t.s).join(''),data:data.s,doc:dupa[0]?.s||'',
+      randuri.push({idx:randuri.length,nr:inainte.map(t=>t.s).join(''),data:data.s,doc:dupa[0]?.s||'',
         nume:dupa.slice(1).map(t=>t.s).join(' '),cf:m?m[0].replace(/\s/g,''):'',
         tva:inCol(t1,t2),pag:l.pag});
     }else if(/^\s*total(?!\s*(document|pl|inc|înc))/i.test(l.text)&&sume.length){
@@ -105,16 +109,18 @@ function verifica(randuri){
 
 /* 3. Afișare */
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function tabel(rs,cu){
-  return `<div class="wrap"><table><tr>${cu?'<th>Tip</th><th>Motiv</th>':''}<th>Pag.</th><th>Nr.</th><th>Data</th><th>Document</th><th>Denumire</th><th>Cod fiscal</th><th class="n">Valoare TVA</th></tr>${rs.map(r=>
-  `<tr>${cu?`<td class="${r.tip[0]}">${r.tip}</td><td>${r.motiv}</td>`:''}<td>${r.pag}</td><td>${esc(r.nr)}</td><td>${esc(r.data)}</td><td>${esc(r.doc)}</td><td>${esc(r.nume)}</td><td>${esc(r.cf||'(lipsă)')}</td><td class="n">${bani(r.tva)}</td></tr>`).join('')}</table></div>`;
+function tabel(rs,cu,opt={}){
+  const {fileIdx=0}=opt;
+  const linkRand=r=>`<a href="#r-${fileIdx}-${r.idx}" data-tinta="r-${fileIdx}-${r.idx}" title="Sari la înregistrarea originală din tabelul complet">Rând #${r.idx+1}</a>`;
+  return `<div class="wrap"><table><tr>${cu?'<th>Tip</th><th>Motiv</th>':''}<th>Pag.</th><th>Nr.</th><th>Data</th><th>Document</th><th>Denumire</th><th>Cod fiscal</th><th class="n">Valoare TVA</th>${cu?'<th>Original</th>':''}</tr>${rs.map(r=>
+  `<tr${cu?'':` id="r-${fileIdx}-${r.idx}"`}>${cu?`<td class="${r.tip[0]}">${r.tip}</td><td>${r.motiv}</td>`:''}<td>${r.pag}</td><td>${esc(r.nr)}</td><td>${esc(r.data)}</td><td>${esc(r.doc)}</td><td>${esc(r.nume)}</td><td>${esc(r.cf||'(lipsă)')}</td><td class="n">${bani(r.tva)}</td>${cu?`<td>${linkRand(r)}</td>`:''}</tr>`).join('')}</table></div>`;
 }
 
 let ultimele=[];
 async function proceseaza(files){
   const R=document.getElementById('rezultate'),actiuni=document.getElementById('actiuni');
   R.innerHTML='';ultimele=[];actiuni.hidden=true;
-  for(const f of files){
+  for(const [fileIdx,f] of files.entries()){
     const s=document.createElement('section');R.append(s);
     s.innerHTML=`<h2>${esc(f.name)}</h2><p>Se citește…</p>`;
     try{
@@ -132,8 +138,8 @@ async function proceseaza(files){
         else if(Math.abs(suma-x.total)>0.009){stare='Diferență la total TVA';h+=`<p class="E">Citire incompletă sau greșită: TVA însumat ${bani(suma)}, total tipărit ${bani(x.total)}. Nu te baza pe rezultat.</p>`;}
         else h+=`<p>TVA însumat este egal cu totalul tipărit: ${bani(suma)}.</p>`;
         if(x.neclare)h+=`<p>${x.neclare} linii cu sume nu au fost tratate ca facturi (pot fi subtotaluri).</p>`;
-        if(pr.length)h+=tabel(pr,true);
-        h+=`<details><summary>Toate rândurile citite</summary>${tabel(x.randuri)}</details>`;
+        if(pr.length)h+=tabel(pr,true,{fileIdx});
+        h+=`<details><summary>Toate rândurile citite</summary>${tabel(x.randuri,false,{fileIdx})}</details>`;
       }
       ultimele.push({nume:f.name,randuri:x.randuri,probleme:pr,erori:e,avertismente:pr.length-e,suma,total:x.total,stare});
       h+=`<details><summary>Text extras din PDF (pentru reglaje)</summary><pre>${esc(ls.slice(0,60).map(l=>l.items.map(i=>`[${Math.round(i.x)}] ${i.s}`).join('  ')).join('\n'))}</pre></details>`;
@@ -169,25 +175,49 @@ function exportaExcel(){
   }
   const wb=XLSX.utils.book_new();
   const rezumat=[['Fișier','Rânduri citite','Erori','Avertismente','TVA însumat','Total tipărit','Diferență','Stare']];
-  const probleme=[['Fișier','Tip','Motiv','Pag.','Nr.','Data','Document','Denumire','Cod fiscal','Valoare TVA']];
+  const probleme=[['Fișier','Tip','Motiv','Pag.','Nr.','Data','Document','Denumire','Cod fiscal','Valoare TVA','Original']];
   const toate=[['Fișier','Pag.','Nr.','Data','Document','Denumire','Cod fiscal','Valoare TVA']];
+  const linkuri=[];
 
   for(const u of ultimele){
     const dif=u.total===null||!u.randuri.length?'':rot(u.suma-u.total);
+    const startRow=toate.length+1;
     rezumat.push([u.nume,u.randuri.length,u.erori,u.avertismente,u.randuri.length?rot(u.suma):'',u.total===null?'':rot(u.total),dif,u.stare]);
-    for(const p of u.probleme)
-      probleme.push([u.nume,p.tip,p.motiv,p.pag,p.nr,p.data,p.doc,p.nume,p.cf||'(lipsă)',rot(p.tva)]);
+    for(const p of u.probleme){
+      linkuri.push({r:probleme.length,targetRow:startRow+p.idx});
+      probleme.push([u.nume,p.tip,p.motiv,p.pag,p.nr,p.data,p.doc,p.nume,p.cf||'(lipsă)',rot(p.tva),`Rând #${p.idx+1} (p. ${p.pag})`]);
+    }
     for(const r of u.randuri)
       toate.push([u.nume,r.pag,r.nr,r.data,r.doc,r.nume,r.cf||'(lipsă)',rot(r.tva)]);
   }
 
+  const wsProbleme=sheetCuLatimi(probleme,[30,13,26,6,8,12,16,32,16,14,18],[9]);
+  for(const lk of linkuri){
+    const adr=XLSX.utils.encode_cell({r:lk.r,c:10});
+    if(wsProbleme[adr])wsProbleme[adr].l={Target:`#'Toate rândurile'!A${lk.targetRow}`,Tooltip:'Mergi la înregistrarea originală din foaia Toate rândurile'};
+  }
+
   XLSX.utils.book_append_sheet(wb,sheetCuLatimi(rezumat,[34,14,9,13,14,14,12,48],[4,5,6]),'Rezumat');
-  XLSX.utils.book_append_sheet(wb,sheetCuLatimi(probleme,[30,13,26,6,8,12,16,32,16,14],[9]),'Probleme');
+  XLSX.utils.book_append_sheet(wb,wsProbleme,'Probleme');
   XLSX.utils.book_append_sheet(wb,sheetCuLatimi(toate,[30,6,8,12,16,32,16,14],[7]),'Toate rândurile');
 
   const d=new Date(),zi=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
   XLSX.writeFile(wb,`raport-jurnale-tva-${zi}.xlsx`);
 }
+
+document.getElementById('rezultate').addEventListener('click',e=>{
+  const a=e.target.closest('a[data-tinta]');
+  if(!a)return;
+  e.preventDefault();
+  const tr=document.getElementById(a.dataset.tinta);
+  if(!tr)return;
+  const det=tr.closest('details');
+  if(det)det.open=true;
+  tr.classList.remove('evid');
+  void tr.offsetWidth;
+  tr.classList.add('evid');
+  tr.scrollIntoView({behavior:'smooth',block:'center'});
+});
 
 const inp=document.getElementById('fisiere'),zona=document.getElementById('zona');
 document.getElementById('exporta').onclick=exportaExcel;
