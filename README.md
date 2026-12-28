@@ -13,6 +13,10 @@ Aplicație web statică (`verificare-jurnale.html`) pentru verificarea jurnalelo
 - **Linkuri către înregistrarea originală** pentru fiecare eroare și avertisment:
   - În pagina HTML, coloana **Original** conține linkul **`Rând #Y`**, care deschide automat secțiunea *„Toate rândurile citite”*, face scroll la rândul corespunzător și îl evidențiază temporar.
   - În exportul Excel (`.xlsx`), foaia `Probleme` include coloana **Original** cu hyperlink intern către rândul corespunzător din foaia `Toate rândurile`.
+- **PDF viewer integrat** (redat local cu `pdf.js` pe `<canvas>`, side-by-side pe desktop):
+  - Buton **Vezi PDF** pentru fiecare fișier încărcat și selector rapid între PDF-uri când sunt mai multe.
+  - Clic pe numărul paginii (coloana **Pag.**), pe linkul **`PDF`** din coloana **Original** sau pe **`Vezi totalul`** deschide direct pagina corespunzătoare, face scroll la linie și o evidențiază vizual pe pagină (culoare distinctă pentru eroare, avertisment, rând normal și total).
+  - Navigare între pagini (butoane `‹` / `›`, câmp număr pagină, tastele `←` / `→`), zoom (`−` / `+` / `Potrivește`), redimensionare panou (`Lărgește` / `Restrânge`) și închidere cu `Esc`.
 - Export raport Excel (`.xlsx`) folosind `SheetJS`, cu trei foi: `Rezumat`, `Probleme` și `Toate rândurile`.
 - Suport pentru tema luminoasă și cea întunecată.
 
@@ -20,7 +24,7 @@ Aplicație web statică (`verificare-jurnale.html`) pentru verificarea jurnalelo
 
 1. Deschide `verificare-jurnale.html` într-un browser modern (este necesară conexiune la internet pentru bibliotecile `pdf.js` și `xlsx` încărcate de pe CDN).
 2. Trage sau selectează unul sau mai multe PDF-uri din SAGA.
-3. Verifică lista de erori și avertismente; apasă pe **`Rând #Y`** pentru a sări direct la înregistrarea completă.
+3. Verifică lista de erori și avertismente; apasă pe **`Rând #Y`** pentru a sări la înregistrarea din tabelul complet, sau pe numărul paginii / **`PDF`** / **Vezi PDF** pentru a verifica direct rândul evidențiat în PDF viewer-ul integrat.
 4. Opțional, apasă **Exportă raportul în Excel (.xlsx)** pentru a descărca raportul.
 
 ## Fișiere în proiect

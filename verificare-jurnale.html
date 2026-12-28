@@ -30,6 +30,48 @@ a{color:var(--acc);text-decoration-thickness:1px;text-underline-offset:2px}
 a:hover{opacity:.8}
 tr.evid td{animation:evid 2.6s ease-out}
 @keyframes evid{0%,35%{background:var(--hl)}100%{background:transparent}}
+.fisier-cap{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:32px 0 6px}
+.fisier-cap h2{margin:0}
+.btn-sec{background:var(--card);color:var(--acc);border:1px solid var(--acc);padding:5px 10px;font-size:13px;font-weight:600;border-radius:6px;cursor:pointer;white-space:nowrap}
+.btn-sec:hover{background:var(--hl);opacity:1}
+.btn-sec:disabled{opacity:.45;cursor:not-allowed}
+.orig-links{display:inline-flex;align-items:center;gap:6px}
+.sep{color:var(--mut)}
+.pdf-viewer{position:fixed;top:0;right:0;bottom:0;width:var(--viewer-w,50vw);max-width:100vw;background:var(--bg);border-left:1px solid var(--line);display:flex;flex-direction:column;z-index:40;box-shadow:-4px 0 24px rgba(0,0,0,.12)}
+.pdf-viewer[hidden]{display:none}
+.pdf-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 10px;background:var(--card);border-bottom:1px solid var(--line)}
+.pdf-bar-fisier{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;background:var(--card);border-bottom:1px solid var(--line)}
+.pdf-titlu{font-weight:600;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1}
+.pdf-select{font:600 13px/1.2 "Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:5px 8px;max-width:100%;flex:1;min-width:0}
+.pdf-btn{background:var(--card);color:var(--ink);border:1px solid var(--line);padding:4px 9px;font:600 13px/1.2 "Segoe UI",system-ui,sans-serif;border-radius:5px;cursor:pointer}
+.pdf-btn:hover:not(:disabled){background:var(--hl);border-color:var(--acc);opacity:1}
+.pdf-btn:disabled{opacity:.4;cursor:not-allowed}
+.pdf-btn-inchide{color:var(--err);border-color:var(--line)}
+.pdf-pag-inp{width:54px;padding:3px 6px;margin:0;display:inline-block;text-align:center;font:13px/1.2 "Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:5px}
+.pdf-txt{font-size:13px;color:var(--mut);white-space:nowrap}
+.pdf-spacer{flex:1}
+.pdf-zoom-lbl{min-width:44px;text-align:center;font-size:13px;color:var(--ink);font-variant-numeric:tabular-nums}
+.pdf-info{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px;background:var(--hl);border-bottom:1px solid var(--line);font-size:13px}
+.pdf-info[hidden]{display:none}
+.pdf-info-txt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.pdf-info.tip-E{background:rgba(179,38,30,.12);color:var(--ink)}
+.pdf-info.tip-A{background:rgba(138,90,0,.14);color:var(--ink)}
+.pdf-stage{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;align-items:center}
+.pdf-page{position:relative;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.18);flex:0 0 auto}
+.pdf-page canvas{display:block}
+.pdf-hl{position:absolute;left:0;right:0;pointer-events:none;background:rgba(11,107,88,.18);border-top:2px solid rgba(11,107,88,.7);border-bottom:2px solid rgba(11,107,88,.7);box-sizing:border-box}
+.pdf-hl.tip-E{background:rgba(179,38,30,.2);border-color:rgba(179,38,30,.85)}
+.pdf-hl.tip-A{background:rgba(242,189,85,.32);border-color:rgba(180,115,0,.85)}
+.pdf-hl.tip-T{background:rgba(11,107,88,.22);border-color:rgba(11,107,88,.9)}
+.pdf-eroare{padding:16px;color:var(--err);font-size:14px;text-align:center}
+@media (min-width:1024px){
+  body.viewer-open main{max-width:none;padding-right:calc(var(--viewer-w,50vw) + 20px)}
+  body.viewer-wide{--viewer-w:70vw}
+}
+@media (max-width:1023px){
+  .pdf-viewer{width:100vw;border-left:0}
+  .pdf-btn-larg{display:none}
+}
 </style></head><body><main>
 <h1>Verificare jurnale SAGA</h1>
 <p>Cod fiscal cu RO și TVA zero: avertisment. TVA fără cod fiscal cu RO: eroare.</p>
@@ -41,6 +83,37 @@ tr.evid td{animation:evid 2.6s ease-out}
 </div>
 <div id="rezultate" aria-live="polite"></div>
 </main>
+<aside id="pdf-viewer" class="pdf-viewer" aria-label="PDF viewer" hidden>
+  <div class="pdf-bar-fisier">
+    <span id="pdf-titlu" class="pdf-titlu"></span>
+    <select id="pdf-select" class="pdf-select" aria-label="Alege PDF-ul" hidden></select>
+    <button id="pdf-larg" class="pdf-btn pdf-btn-larg" type="button" title="Lărgește sau restrânge panoul">Lărgește</button>
+    <button id="pdf-inchide" class="pdf-btn pdf-btn-inchide" type="button" aria-label="Închide PDF viewer" title="Închide (Esc)">Închide ×</button>
+  </div>
+  <div class="pdf-bar">
+    <button id="pdf-prev" class="pdf-btn" type="button" aria-label="Pagina anterioară" title="Pagina anterioară (←)">‹</button>
+    <span class="pdf-txt">Pag.</span>
+    <input id="pdf-pag" class="pdf-pag-inp" type="number" min="1" value="1" aria-label="Numărul paginii">
+    <span id="pdf-pag-total" class="pdf-txt">/ 1</span>
+    <button id="pdf-next" class="pdf-btn" type="button" aria-label="Pagina următoare" title="Pagina următoare (→)">›</button>
+    <span class="pdf-spacer"></span>
+    <button id="pdf-zoom-out" class="pdf-btn" type="button" aria-label="Micșorează" title="Micșorează">−</button>
+    <span id="pdf-zoom-lbl" class="pdf-zoom-lbl">100%</span>
+    <button id="pdf-zoom-in" class="pdf-btn" type="button" aria-label="Mărește" title="Mărește">+</button>
+    <button id="pdf-fit" class="pdf-btn" type="button" title="Potrivește lățimea">Potrivește</button>
+  </div>
+  <div id="pdf-info" class="pdf-info" hidden>
+    <span id="pdf-info-txt" class="pdf-info-txt"></span>
+    <button id="pdf-clear-hl" class="pdf-btn" type="button">Ascunde marcaj</button>
+  </div>
+  <div id="pdf-stage" class="pdf-stage">
+    <div id="pdf-page" class="pdf-page">
+      <canvas id="pdf-canvas"></canvas>
+      <div id="pdf-hl" class="pdf-hl" hidden></div>
+    </div>
+    <p id="pdf-eroare" class="pdf-eroare" hidden></p>
+  </div>
+</aside>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
@@ -50,13 +123,14 @@ const SUMA=/^-?\d{1,3}(?:[.,]?\d{3})*[.,]\d{2}$/;
 const numar=s=>{const c=s.replace(/[.,]/g,'');return Number(c)/100};
 const bani=v=>v.toLocaleString('ro-RO',{minimumFractionDigits:2,maximumFractionDigits:2});
 
-async function linii(file){
-  const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise,out=[];
+async function linii(pdf){
+  const out=[];
   for(let p=1;p<=pdf.numPages;p++){
     const page=await pdf.getPage(p),vp=page.getViewport({scale:1}),tc=await page.getTextContent();
     const items=tc.items.filter(i=>i.str.trim()).map(i=>{
       const t=pdfjsLib.Util.transform(vp.transform,i.transform);
-      return{s:i.str,x:t[4],y:t[5],w:i.width}}).sort((a,b)=>a.y-b.y||a.x-b.x);
+      const h=Math.min(Math.max(i.height||0,Math.hypot(t[2],t[3])||0,8),36);
+      return{s:i.str,x:t[4],y:t[5],w:i.width,h}}).sort((a,b)=>a.y-b.y||a.x-b.x);
     let l=null;
     for(const i of items){
       if(!l||i.y-l.y>3){l={y:i.y,pag:p,items:[]};out.push(l)}
@@ -66,6 +140,8 @@ async function linii(file){
   out.forEach(l=>{
     l.items.sort((a,b)=>a.x-b.x);
     l.text=l.items.map(i=>i.s).join(' ');
+    l.yTop=Math.min(...l.items.map(i=>i.y-i.h))-2;
+    l.yBot=Math.max(...l.items.map(i=>i.y+i.h*0.28))+2;
     l.tok=l.items.flatMap(i=>[...i.s.matchAll(/\S+/g)].map(m=>({s:m[0],c:i.x+i.w*(m.index+m[0].length/2)/i.s.length})));
   });
   return out;
@@ -73,7 +149,7 @@ async function linii(file){
 
 function extrage(ls){
   const col={},tipare={doc:/total\s*document/i,baza:/^\s*baza\s*(impozit\w*)?\s*$/i,tva:/^\s*valoare/i,plata:/total\s*(pl|inc|înc)/i,cf:/cod\s*fiscal/i};
-  const randuri=[];let total=null,neclare=0;
+  const randuri=[];let total=null,totalPos=null,neclare=0;
   for(const l of ls){
     for(const i of l.items)for(const k in tipare)
       if(tipare[k].test(i.s))col[k]=i.x+i.w/2;
@@ -89,12 +165,13 @@ function extrage(ls){
       const m=zona.match(/RO\s*\d{2,10}|\b[A-Z]{2}(?=[0-9A-Z]*\d)[0-9A-Z]{5,12}\b|\b\d{2,13}\b/i);
       randuri.push({idx:randuri.length,nr:inainte.map(t=>t.s).join(''),data:data.s,doc:dupa[0]?.s||'',
         nume:dupa.slice(1).map(t=>t.s).join(' '),cf:m?m[0].replace(/\s/g,''):'',
-        tva:inCol(t1,t2),pag:l.pag});
+        tva:inCol(t1,t2),pag:l.pag,yTop:l.yTop,yBot:l.yBot});
     }else if(/^\s*total(?!\s*(document|pl|inc|înc))/i.test(l.text)&&sume.length){
       total=inCol(t1,t2);
+      totalPos={pag:l.pag,yTop:l.yTop,yBot:l.yBot};
     }else if(sume.length>=2)neclare++;
   }
-  return{randuri,total,neclare,antet:col.tva!==undefined&&col.cf!==undefined&&col.doc!==undefined&&col.baza!==undefined};
+  return{randuri,total,totalPos,neclare,antet:col.tva!==undefined&&col.cf!==undefined&&col.doc!==undefined&&col.baza!==undefined};
 }
 
 /* 2. Reguli (independente de PDF și de pagină) */
@@ -111,45 +188,58 @@ function verifica(randuri){
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function tabel(rs,cu,opt={}){
   const {fileIdx=0}=opt;
-  const linkRand=r=>`<a href="#r-${fileIdx}-${r.idx}" data-tinta="r-${fileIdx}-${r.idx}" title="Sari la înregistrarea originală din tabelul complet">Rând #${r.idx+1}</a>`;
+  const linkPag=r=>`<a href="#" data-pdf-file="${fileIdx}" data-pdf-idx="${r.idx}"${cu?` data-pdf-tip="${r.tip[0]}"`:''} title="Vezi pagina ${r.pag} și evidențiază rândul în PDF">${r.pag}</a>`;
+  const linkRand=r=>`<span class="orig-links"><a href="#r-${fileIdx}-${r.idx}" data-tinta="r-${fileIdx}-${r.idx}" title="Sari la înregistrarea originală din tabelul complet">Rând #${r.idx+1}</a><span class="sep">·</span><a href="#" data-pdf-file="${fileIdx}" data-pdf-idx="${r.idx}" data-pdf-tip="${r.tip[0]}" title="Deschide și evidențiază rândul în PDF viewer">PDF</a></span>`;
   return `<div class="wrap"><table><tr>${cu?'<th>Tip</th><th>Motiv</th>':''}<th>Pag.</th><th>Nr.</th><th>Data</th><th>Document</th><th>Denumire</th><th>Cod fiscal</th><th class="n">Valoare TVA</th>${cu?'<th>Original</th>':''}</tr>${rs.map(r=>
-  `<tr${cu?'':` id="r-${fileIdx}-${r.idx}"`}>${cu?`<td class="${r.tip[0]}">${r.tip}</td><td>${r.motiv}</td>`:''}<td>${r.pag}</td><td>${esc(r.nr)}</td><td>${esc(r.data)}</td><td>${esc(r.doc)}</td><td>${esc(r.nume)}</td><td>${esc(r.cf||'(lipsă)')}</td><td class="n">${bani(r.tva)}</td>${cu?`<td>${linkRand(r)}</td>`:''}</tr>`).join('')}</table></div>`;
+  `<tr${cu?'':` id="r-${fileIdx}-${r.idx}"`}>${cu?`<td class="${r.tip[0]}">${r.tip}</td><td>${r.motiv}</td>`:''}<td>${linkPag(r)}</td><td>${esc(r.nr)}</td><td>${esc(r.data)}</td><td>${esc(r.doc)}</td><td>${esc(r.nume)}</td><td>${esc(r.cf||'(lipsă)')}</td><td class="n">${bani(r.tva)}</td>${cu?`<td>${linkRand(r)}</td>`:''}</tr>`).join('')}</table></div>`;
 }
 
 let ultimele=[];
+async function inchideSiCurata(){
+  inchideViewer();
+  for(const u of ultimele){if(u.pdf){try{await u.pdf.destroy()}catch(_){}}}
+  ultimele=[];
+}
 async function proceseaza(files){
+  if(!files.length)return;
   const R=document.getElementById('rezultate'),actiuni=document.getElementById('actiuni');
-  R.innerHTML='';ultimele=[];actiuni.hidden=true;
+  await inchideSiCurata();
+  R.innerHTML='';actiuni.hidden=true;
   for(const [fileIdx,f] of files.entries()){
     const s=document.createElement('section');R.append(s);
     s.innerHTML=`<h2>${esc(f.name)}</h2><p>Se citește…</p>`;
+    let pdf=null;
     try{
-      const ls=await linii(f),x=extrage(ls),pr=verifica(x.randuri);
+      pdf=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;
+      const ls=await linii(pdf),x=extrage(ls),pr=verifica(x.randuri);
       const suma=x.randuri.reduce((a,r)=>a+r.tva,0);
       const e=pr.filter(p=>p.tip==='Eroare').length;
       let stare='OK';
-      let h=`<h2>${esc(f.name)}</h2>`;
+      const linkTotal=x.totalPos?` · <a href="#" data-pdf-file="${fileIdx}" data-pdf-total="1" title="Vezi linia de total în PDF viewer">Vezi totalul (p. ${x.totalPos.pag})</a>`:'';
+      let h=`<div class="fisier-cap"><h2>${esc(f.name)}</h2><button class="btn-sec" type="button" data-pdf-file="${fileIdx}">Vezi PDF (${pdf.numPages} pag.)</button></div>`;
       if(!x.randuri.length){
         stare=!ls.length?'PDF fără text (probabil scanat)':!x.antet?'Antet nerecunoscut':'Fără rânduri de facturi';
         h+=`<p class="E">Fișierul nu a putut fi verificat: ${!ls.length?'PDF-ul nu conține text (probabil e scanat).':!x.antet?'nu am găsit antetul așteptat.':'nu am găsit rânduri de facturi.'}</p>`;
       }else{
         h+=`<p>${x.randuri.length} rânduri citite, <span class="E">${e} erori</span>, <span class="A">${pr.length-e} avertismente</span>.</p>`;
         if(x.total===null){stare='Total tipărit negăsit';h+=`<p class="A">Nu am găsit totalul tipărit, deci nu știu dacă au fost citite toate rândurile.</p>`;}
-        else if(Math.abs(suma-x.total)>0.009){stare='Diferență la total TVA';h+=`<p class="E">Citire incompletă sau greșită: TVA însumat ${bani(suma)}, total tipărit ${bani(x.total)}. Nu te baza pe rezultat.</p>`;}
-        else h+=`<p>TVA însumat este egal cu totalul tipărit: ${bani(suma)}.</p>`;
+        else if(Math.abs(suma-x.total)>0.009){stare='Diferență la total TVA';h+=`<p class="E">Citire incompletă sau greșită: TVA însumat ${bani(suma)}, total tipărit ${bani(x.total)}. Nu te baza pe rezultat.${linkTotal}</p>`;}
+        else h+=`<p>TVA însumat este egal cu totalul tipărit: ${bani(suma)}.${linkTotal}</p>`;
         if(x.neclare)h+=`<p>${x.neclare} linii cu sume nu au fost tratate ca facturi (pot fi subtotaluri).</p>`;
         if(pr.length)h+=tabel(pr,true,{fileIdx});
         h+=`<details><summary>Toate rândurile citite</summary>${tabel(x.randuri,false,{fileIdx})}</details>`;
       }
-      ultimele.push({nume:f.name,randuri:x.randuri,probleme:pr,erori:e,avertismente:pr.length-e,suma,total:x.total,stare});
+      ultimele.push({nume:f.name,pdf,randuri:x.randuri,probleme:pr,erori:e,avertismente:pr.length-e,suma,total:x.total,totalPos:x.totalPos,stare});
       h+=`<details><summary>Text extras din PDF (pentru reglaje)</summary><pre>${esc(ls.slice(0,60).map(l=>l.items.map(i=>`[${Math.round(i.x)}] ${i.s}`).join('  ')).join('\n'))}</pre></details>`;
       s.innerHTML=h;
     }catch(err){
-      ultimele.push({nume:f.name,randuri:[],probleme:[],erori:0,avertismente:0,suma:0,total:null,stare:`Eroare la deschidere: ${err.message}`});
+      if(pdf){try{await pdf.destroy()}catch(_){}}
+      ultimele.push({nume:f.name,pdf:null,randuri:[],probleme:[],erori:0,avertismente:0,suma:0,total:null,totalPos:null,stare:`Eroare la deschidere: ${err.message}`});
       s.innerHTML=`<h2>${esc(f.name)}</h2><p class="E">Nu am putut deschide fișierul: ${esc(err.message)}. Verifică dacă este un PDF fără parolă.</p>`;
     }
   }
   actiuni.hidden=!ultimele.length;
+  actualizeazaSelectViewer();
 }
 
 /* 4. Export Excel */
@@ -205,7 +295,216 @@ function exportaExcel(){
   XLSX.writeFile(wb,`raport-jurnale-tva-${zi}.xlsx`);
 }
 
+/* 5. PDF Viewer integrat (pdf.js) */
+const vw={
+  el:document.getElementById('pdf-viewer'),
+  titlu:document.getElementById('pdf-titlu'),
+  select:document.getElementById('pdf-select'),
+  larg:document.getElementById('pdf-larg'),
+  inchide:document.getElementById('pdf-inchide'),
+  prev:document.getElementById('pdf-prev'),
+  next:document.getElementById('pdf-next'),
+  pagInp:document.getElementById('pdf-pag'),
+  pagTotal:document.getElementById('pdf-pag-total'),
+  zoomOut:document.getElementById('pdf-zoom-out'),
+  zoomIn:document.getElementById('pdf-zoom-in'),
+  zoomLbl:document.getElementById('pdf-zoom-lbl'),
+  fit:document.getElementById('pdf-fit'),
+  info:document.getElementById('pdf-info'),
+  infoTxt:document.getElementById('pdf-info-txt'),
+  clearHl:document.getElementById('pdf-clear-hl'),
+  stage:document.getElementById('pdf-stage'),
+  pageWrap:document.getElementById('pdf-page'),
+  canvas:document.getElementById('pdf-canvas'),
+  hl:document.getElementById('pdf-hl'),
+  err:document.getElementById('pdf-eroare'),
+  fileIdx:-1,
+  pag:1,
+  zoomMode:'fit',
+  scale:1,
+  marcaj:null,
+  renderTask:null,
+  renderSeq:0
+};
+
+function actualizeazaSelectViewer(){
+  const disponibile=ultimele.map((u,i)=>({u,i})).filter(x=>x.u.pdf);
+  if(disponibile.length>1){
+    vw.select.innerHTML=disponibile.map(x=>`<option value="${x.i}">${esc(x.u.nume)}</option>`).join('');
+    vw.select.hidden=false;
+    vw.titlu.hidden=true;
+    if(vw.fileIdx>=0)vw.select.value=String(vw.fileIdx);
+  }else{
+    vw.select.hidden=true;
+    vw.titlu.hidden=false;
+  }
+}
+
+function inchideViewer(){
+  if(vw.renderTask){try{vw.renderTask.cancel()}catch(_){}vw.renderTask=null;}
+  vw.el.hidden=true;
+  document.body.classList.remove('viewer-open');
+  vw.fileIdx=-1;
+  vw.marcaj=null;
+  vw.hl.hidden=true;
+  vw.info.hidden=true;
+}
+
+function actualizeazaInfoMarcaj(){
+  const m=vw.marcaj;
+  if(!m||m.pag!==vw.pag){
+    vw.info.hidden=true;
+    vw.info.className='pdf-info';
+    vw.hl.hidden=true;
+    return;
+  }
+  vw.infoTxt.textContent=m.label;
+  vw.info.className=`pdf-info${m.tip?` tip-${m.tip}`:''}`;
+  vw.info.hidden=false;
+}
+
+async function randeazaPagina(scrollLaMarcaj=false){
+  const u=ultimele[vw.fileIdx];
+  if(!u||!u.pdf||vw.el.hidden)return;
+  const seq=++vw.renderSeq;
+  if(vw.renderTask){try{vw.renderTask.cancel()}catch(_){}vw.renderTask=null;}
+
+  const num=u.pdf.numPages;
+  vw.pag=Math.max(1,Math.min(num,vw.pag));
+  vw.pagInp.value=vw.pag;
+  vw.pagInp.max=num;
+  vw.pagTotal.textContent=`/ ${num}`;
+  vw.prev.disabled=vw.pag<=1;
+  vw.next.disabled=vw.pag>=num;
+  vw.titlu.textContent=u.nume;
+  if(!vw.select.hidden)vw.select.value=String(vw.fileIdx);
+  vw.err.hidden=true;
+  vw.pageWrap.hidden=false;
+  actualizeazaInfoMarcaj();
+
+  try{
+    const page=await u.pdf.getPage(vw.pag);
+    if(seq!==vw.renderSeq)return;
+    const vp1=page.getViewport({scale:1});
+    if(vw.zoomMode==='fit'){
+      const lat=Math.max(200,vw.stage.clientWidth-32);
+      vw.scale=Math.max(0.4,Math.min(3,lat/vp1.width));
+    }
+    const vp=page.getViewport({scale:vw.scale});
+    const dpr=window.devicePixelRatio||1;
+    vw.canvas.width=Math.floor(vp.width*dpr);
+    vw.canvas.height=Math.floor(vp.height*dpr);
+    vw.canvas.style.width=`${vp.width}px`;
+    vw.canvas.style.height=`${vp.height}px`;
+    vw.pageWrap.style.width=`${vp.width}px`;
+    vw.pageWrap.style.height=`${vp.height}px`;
+    vw.zoomLbl.textContent=`${Math.round(vw.scale*100)}%`;
+
+    if(vw.marcaj&&vw.marcaj.pag===vw.pag){
+      const top=Math.max(0,vw.marcaj.yTop*vw.scale);
+      const height=Math.max(14,(vw.marcaj.yBot-vw.marcaj.yTop)*vw.scale);
+      vw.hl.className=`pdf-hl${vw.marcaj.tip?` tip-${vw.marcaj.tip}`:''}`;
+      vw.hl.style.top=`${top}px`;
+      vw.hl.style.height=`${height}px`;
+      vw.hl.hidden=false;
+      if(scrollLaMarcaj){
+        const tintaTop=Math.max(0,top-(vw.stage.clientHeight-height)/2);
+        vw.stage.scrollTo({top:tintaTop,behavior:'smooth'});
+      }
+    }else{
+      vw.hl.hidden=true;
+      if(scrollLaMarcaj)vw.stage.scrollTo({top:0,behavior:'auto'});
+    }
+
+    const ctx=vw.canvas.getContext('2d');
+    const task=page.render({
+      canvasContext:ctx,
+      viewport:vp,
+      transform:dpr!==1?[dpr,0,0,dpr,0,0]:null
+    });
+    vw.renderTask=task;
+    await task.promise;
+    if(vw.renderTask===task)vw.renderTask=null;
+  }catch(err){
+    if(err&&err.name==='RenderingCancelledException')return;
+    vw.pageWrap.hidden=true;
+    vw.err.textContent=`Nu am putut afișa pagina: ${err.message||err}`;
+    vw.err.hidden=false;
+  }
+}
+
+function deschideViewer(fileIdx,pag=1,marcaj=null){
+  const u=ultimele[fileIdx];
+  if(!u||!u.pdf)return;
+  vw.fileIdx=fileIdx;
+  vw.pag=Math.max(1,Math.min(u.pdf.numPages,pag));
+  vw.marcaj=marcaj;
+  vw.el.hidden=false;
+  document.body.classList.add('viewer-open');
+  actualizeazaSelectViewer();
+  randeazaPagina(true);
+}
+
+vw.inchide.onclick=inchideViewer;
+vw.larg.onclick=()=>{
+  const lat=document.body.classList.toggle('viewer-wide');
+  vw.larg.textContent=lat?'Restrânge':'Lărgește';
+  if(vw.zoomMode==='fit')randeazaPagina(false);
+};
+vw.select.onchange=()=>{
+  const idx=Number(vw.select.value);
+  if(Number.isInteger(idx))deschideViewer(idx,1,null);
+};
+vw.prev.onclick=()=>{if(vw.pag>1){vw.pag--;randeazaPagina(true)}};
+vw.next.onclick=()=>{const u=ultimele[vw.fileIdx];if(u&&u.pdf&&vw.pag<u.pdf.numPages){vw.pag++;randeazaPagina(true)}};
+vw.pagInp.onchange=()=>{
+  const u=ultimele[vw.fileIdx];
+  if(!u||!u.pdf)return;
+  const p=parseInt(vw.pagInp.value,10);
+  if(!Number.isNaN(p)){vw.pag=Math.max(1,Math.min(u.pdf.numPages,p));randeazaPagina(true)}
+  else vw.pagInp.value=vw.pag;
+};
+vw.zoomOut.onclick=()=>{vw.zoomMode='manual';vw.scale=Math.max(0.4,Math.round((vw.scale-0.2)*100)/100);randeazaPagina(false)};
+vw.zoomIn.onclick=()=>{vw.zoomMode='manual';vw.scale=Math.min(4,Math.round((vw.scale+0.2)*100)/100);randeazaPagina(false)};
+vw.fit.onclick=()=>{vw.zoomMode='fit';randeazaPagina(false)};
+vw.clearHl.onclick=()=>{vw.marcaj=null;actualizeazaInfoMarcaj()};
+
+let resizeT;
+window.addEventListener('resize',()=>{
+  if(vw.el.hidden||vw.zoomMode!=='fit')return;
+  clearTimeout(resizeT);
+  resizeT=setTimeout(()=>randeazaPagina(false),120);
+});
+document.addEventListener('keydown',e=>{
+  if(vw.el.hidden)return;
+  if(e.key==='Escape'){inchideViewer();return}
+  if(e.target&&/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
+  if(e.key==='ArrowLeft'&&vw.pag>1){vw.pag--;randeazaPagina(true)}
+  else if(e.key==='ArrowRight'){const u=ultimele[vw.fileIdx];if(u&&u.pdf&&vw.pag<u.pdf.numPages){vw.pag++;randeazaPagina(true)}}
+});
+
 document.getElementById('rezultate').addEventListener('click',e=>{
+  const pEl=e.target.closest('[data-pdf-file]');
+  if(pEl){
+    e.preventDefault();
+    const fileIdx=Number(pEl.dataset.pdfFile);
+    const u=ultimele[fileIdx];
+    if(!u||!u.pdf)return;
+    if(pEl.dataset.pdfIdx!==undefined){
+      const r=u.randuri[Number(pEl.dataset.pdfIdx)];
+      if(!r)return;
+      const tip=pEl.dataset.pdfTip||'';
+      const prefix=tip==='E'?'Eroare · ':tip==='A'?'Avertisment · ':'';
+      const label=`${prefix}Rând #${r.idx+1} · Nr. ${r.nr||'-'} · ${r.data} · Cod ${r.cf||'(lipsă)'} · TVA ${bani(r.tva)}`;
+      deschideViewer(fileIdx,r.pag,{pag:r.pag,yTop:r.yTop,yBot:r.yBot,tip,label});
+    }else if(pEl.dataset.pdfTotal!==undefined&&u.totalPos){
+      const label=`Total tipărit (p. ${u.totalPos.pag}) · TVA ${bani(u.total)}`;
+      deschideViewer(fileIdx,u.totalPos.pag,{pag:u.totalPos.pag,yTop:u.totalPos.yTop,yBot:u.totalPos.yBot,tip:'T',label});
+    }else{
+      deschideViewer(fileIdx,1,null);
+    }
+    return;
+  }
   const a=e.target.closest('a[data-tinta]');
   if(!a)return;
   e.preventDefault();
