@@ -1,6 +1,6 @@
 # Verificare jurnale SAGA
 
-Aplicație web statică (`verificare-jurnale.html`) pentru verificarea jurnalelor TVA în format PDF exportate din SAGA. Fișierele sunt citite exclusiv local în browser și nu sunt trimise către niciun server.
+Aplicație web (`verificare-jurnale.html`) pentru verificarea jurnalelor TVA în format PDF exportate din SAGA. PDF-urile sunt citite exclusiv local în browser; singurele cereri externe sunt interogările CUI către API-ul public ANAF, trimise doar la click prin serverul local Django (`server.py`).
 
 ## Funcționalități
 
@@ -39,7 +39,8 @@ Aplicație web statică (`verificare-jurnale.html`) pentru verificarea jurnalelo
 - `requirements.txt` — dependența Python (`Django>=5.0`).
 - `porneste.bat` — lansator rapid pentru Windows (folosește `.venv` dacă există, instalează Django la nevoie și pornește `server.py --open`).
 - `salveaza.ps1` — script PowerShell rapid pentru salvarea și trimiterea modificărilor în Git.
-- `.gitignore` — ignoră PDF-urile, rapoartele Excel și fișierele temporare.
+- `.gitignore` — ignoră PDF-urile, rapoartele Excel, fișierele temporare, `.venv/`, `__pycache__/` și `*.pyc`.
+- `AGENTS.md` — instrucțiuni pentru agenți (trimitere către `README.md` și regula de actualizare a documentației).
 - `README.md` — documentația proiectului.
 
 ## Salvare rapidă în Git
@@ -50,6 +51,8 @@ Scriptul `salveaza.ps1` folosește `git` din `PATH`, afișează `git status -s`,
 .\salveaza.ps1
 # sau cu mesaj personalizat:
 .\salveaza.ps1 -Mesaj "Descrierea modificarii"
+# dacă rularea scripturilor PowerShell este dezactivată:
+powershell -ExecutionPolicy Bypass -File .\salveaza.ps1 -Mesaj "Descrierea modificarii"
 ```
 
 ## Note din istoricul modificărilor
@@ -57,4 +60,7 @@ Scriptul `salveaza.ps1` folosește `git` din `PATH`, afișează `git status -s`,
 - `c391426` — Commit inițial: verificare jurnale SAGA cu export Excel.
 - `4397c6c` — Adăugare `.gitignore` pentru PDF-uri, rapoarte Excel și fișiere temporare.
 - `39d9054` — Adăugare linkuri către înregistrarea originală pentru erori și avertismente (în pagină și ca hyperlink intern în Excel). Linkurile directe către fișierul PDF (`blob:` URL cu `#page=X`) au fost eliminate deoarece nu au funcționat la testare.
-- Adăugare `salveaza.ps1` și `README.md`.
+- `93a146b` — Adăugare `salveaza.ps1` și `README.md`.
+- `88fe116` — Adăugare `AGENTS.md` cu redirecționare către `README.md`.
+- `25eced6` — Adăugare PDF viewer integrat cu evidențiere rânduri.
+- `7c88a06` — Adăugare popup ANAF (`PlatitorTvaRest/v9/tva`) cu server proxy Django local (`server.py`, `requirements.txt`, `porneste.bat`).
